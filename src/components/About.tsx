@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, MotionValue } from 'framer-motion';
-import Avatar from './Avatar';
+import { AvatarSlot } from './Avatar';
 import { skills } from '../data/portfolio';
 
 const PARAS = [
@@ -25,11 +25,10 @@ const About: React.FC = () => {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start end', 'start 0.15'] });
   const headX = useTransform(p, [0, 1], [500, 0]);
-  const avatarX = useTransform(p, [0, 1], ['40vw', '0vw']);
 
   return (
     <section ref={ref} id="about" className="section min-h-screen grid items-center overflow-hidden">
-      <div className="grid lg:grid-cols-[8fr_4fr] gap-12 items-center">
+      <div className="grid md:grid-cols-[8fr_4fr] gap-12 items-center">
         <div className="flex flex-col gap-4">
           <motion.h2 className="font-bold leading-[1.05] m-0" style={{ x: headX, fontSize: 'clamp(36px,4vw,64px)' }}>
             hello, i&apos;m yash
@@ -39,9 +38,9 @@ const About: React.FC = () => {
             {skills.flatMap((s) => s.items).slice(0, 16).map((s) => <span key={s} className="tag">{s}</span>)}
           </div>
         </div>
-        <motion.div className="hidden lg:grid place-items-center" style={{ x: avatarX }}>
-          <Avatar size="min(320px,28vw)" />
-        </motion.div>
+        <div className="grid place-items-center order-first md:order-none">
+          <AvatarSlot name="about" size="min(320px,60vw)" className="md:!w-[min(320px,28vw)] md:!h-[min(320px,28vw)]" />
+        </div>
       </div>
     </section>
   );

@@ -1,3 +1,5 @@
+import Background from './components/Background';
+import { FlyingAvatar } from './components/Avatar';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -12,6 +14,8 @@ function App() {
   useReveal();
   return (
     <>
+      <Background />
+      <FlyingAvatar />
       <Navigation />
       <main>
         <Hero />

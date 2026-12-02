@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import Avatar from './Avatar';
+import { AvatarSlot } from './Avatar';
 
 const ICONS = ['🎮', '🕹️', '👾', '🗡️', '🛡️', '🏰', '💎', '🚀', '🧩', '🎲', '🪙', '🥽', '⭐', '🌐'];
 
@@ -40,7 +40,7 @@ const Hero: React.FC = () => {
 
         <div className="flex items-center gap-[2vw] relative">
           <motion.h1 className="hero-name" style={{ x: leftX, opacity: nameOpacity }}>Yash</motion.h1>
-          <motion.div style={{ y: avatarY }}><Avatar /></motion.div>
+          <motion.div style={{ y: avatarY }}><AvatarSlot name="hero" size="min(300px,42vw)" /></motion.div>
           <motion.h1 className="hero-name" style={{ x: rightX, opacity: nameOpacity }}>Dhanawde</motion.h1>
         </div>
 

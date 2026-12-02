@@ -14,6 +14,7 @@ export const games: Game[] = [
     technologies: ['Unity', 'C#', 'AWS', 'WebGL'],
     accent: '#f0a35e',
     image: '/games/drc.png',
+    link: 'https://induszone.s3.ap-south-1.amazonaws.com/DRC%3A+Deod+Racing+Cartel/WebGL/index.html',
   },
   {
     id: 'dh2',
@@ -27,6 +28,7 @@ export const games: Game[] = [
     technologies: ['Unity', 'C#', 'Web3'],
     accent: '#d03a7c',
     image: '/games/dh2.jpg',
+    link: 'https://induszone.s3.ap-south-1.amazonaws.com/Deod+Hunt+2+/WebGL/index.html',
   },
   {
     id: 'dh1',
@@ -39,19 +41,22 @@ export const games: Game[] = [
     role: ['Gameplay systems and UI', 'Build pipeline and GitHub workflow'],
     technologies: ['Unity', 'C#', 'GitHub'],
     accent: '#5b74e8',
+    image: '/games/dh1.png',
+    link: 'https://induszone.s3.ap-south-1.amazonaws.com/Deod+Hunt+/WebGL/index.html',
   },
   {
     id: 'nexus',
     code: 'NEXUS',
     title: 'Decentrawood Nexus',
-    tagline: 'Sci-fi shooter',
+    tagline: 'Round-based shooter',
     status: 'Shipped',
     platforms: ['WebGL', 'PC'],
-    description: 'A neon-lit shooter set in the Decentrawood universe. Add a one-line pitch for Nexus here.',
+    description: 'Survive wave after wave in a neon-soaked city: a single-player, round-based shooter where every round hits harder than the last.',
     role: ['Gameplay and weapon systems', 'Web3 integration and deployment'],
     technologies: ['Unity', 'C#', 'Web3'],
     accent: '#3fb8c9',
     image: '/games/nexus.png',
+    link: 'https://induszone.s3.ap-south-1.amazonaws.com/D_Nexus/WebGL/index.html',
   },
 ];
 
@@ -78,6 +83,7 @@ export const projects: Project[] = [
     type: 'Puzzle Game',
     platforms: ['WebGL', 'Android'],
     description: 'Puzzle-based level navigation game with visual VFX',
+    image: '/games/mystical-maze.png',
     technologies: ['Unity', 'Shader Graph', 'Cinemachine'],
   },
   {
@@ -86,6 +92,7 @@ export const projects: Project[] = [
     type: 'Space Battle Arena',
     platforms: ['WebGL'],
     description: 'Space battle arena with projectile physics and wave systems',
+    image: '/games/lord-of-space.png',
     technologies: ['Unity', 'C#', 'Particle System'],
   },
   {
@@ -94,6 +101,7 @@ export const projects: Project[] = [
     type: 'Casual Mobile Game',
     platforms: ['Android'],
     description: 'Match-3 casual game with color-based mechanics',
+    image: '/games/match-mania.png',
     technologies: ['Unity', 'UI Toolkit'],
   },
 ];

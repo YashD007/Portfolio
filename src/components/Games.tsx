@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
 import { games, projects } from '../data/portfolio';
 
 interface Work {
@@ -23,7 +22,7 @@ const works: Work[] = [
     tools: [...p.platforms, ...p.technologies].join(', '), badge: p.type, date: 'Side project',
     art: (
       <div className="game-art" style={{ background: 'radial-gradient(circle at 70% 30%, var(--night-glow), var(--surface) 70%)' }}>
-        <span className="game-code" style={{ fontSize: 'clamp(28px,3vw,44px)' }}>{p.title}</span>
+        {p.image ? <img src={p.image} alt={p.title} /> : <span className="game-code" style={{ fontSize: 'clamp(28px,3vw,44px)' }}>{p.title}</span>}
       </div>
     ),
   })),
@@ -47,9 +46,6 @@ const Card: React.FC<{ w: Work; side: number }> = ({ w, side }) => {
         <p className="serif italic m-0 text-xl" style={{ color: 'var(--cream)' }}>{w.tagline}</p>
         <p className="serif m-0 text-[19px] leading-snug">{w.description}</p>
         <p className="mono text-xs m-0" style={{ color: 'var(--muted)' }}>{w.tools}</p>
-        {w.link && (
-          <a className="button self-start" href={w.link} target="_blank" rel="noopener noreferrer">Play <ExternalLink size={14} /></a>
-        )}
       </div>
     </article>
   );
