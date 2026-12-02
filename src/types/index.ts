@@ -36,3 +36,17 @@ export interface SocialLink {
   url: string;
   icon: string;
 }
+export interface Game {
+  id: string;
+  code: string;
+  title: string;
+  tagline: string;
+  status: string;
+  platforms: string[];
+  description: string;
+  role: string[];
+  technologies: string[];
+  image?: string;
+  link?: string;
+  accent: string;
+}

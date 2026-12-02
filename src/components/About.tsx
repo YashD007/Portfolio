@@ -1,105 +1,47 @@
-import React from 'react';
-import { MapPin, Award, Code, Gamepad2 } from 'lucide-react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, MotionValue } from 'framer-motion';
+import Avatar from './Avatar';
+import { skills } from '../data/portfolio';
+
+const PARAS = [
+  "i'm a unity game developer from mumbai. i build vr, webgl and web3 games, and i care about what makes a game feel good: tight controls, fast loads, and worlds you want to explore.",
+  "currently i'm a unity game developer at biz technologies, shipping cross-platform builds and webxr worlds, and running the aws side that gets them to players.",
+  "my latest games are drc, dh2 and dh1. before that i built gameplay, levels and particle systems at gameeon studios, and cinematic unreal environments at i realities.",
+  "outside work i'm finishing my unity certified programmer (professional) and tinkering with shader graph and side projects.",
+  'always up for talking games, vr, or whatever you are building. feel free to say hi!',
+];
+
+const Para: React.FC<{ p: MotionValue<number>; i: number; text: string }> = ({ p, i, text }) => {
+  const x = useTransform(p, [0, 1], [(PARAS.length - i) * 90, 0]);
+  const opacity = useTransform(p, [0, 0.6], [0.2, 1]);
+  return (
+    <motion.p className="serif m-0 max-w-[62ch]" style={{ x, opacity, fontSize: 'clamp(17px,1.45vw,21px)', lineHeight: 1.45 }}>
+      {text}
+    </motion.p>
+  );
+};
 
 const About: React.FC = () => {
-  const highlights = [
-    {
-      icon: MapPin,
-      title: 'Based in Mumbai, India',
-      description: 'Working with global teams and clients',
-    },
-    {
-      icon: Gamepad2,
-      title: 'VR & WebGL Specialist',
-      description: 'Quest 2 optimization and WebXR development',
-    },
-    {
-      icon: Code,
-      title: 'AWS Cloud Expert',
-      description: 'S3, EC2, CloudFront deployment experience',
-    },
-    {
-      icon: Award,
-      title: 'Unity Certification',
-      description: 'Pursuing Professional Level certification',
-    },
-  ];
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start end', 'start 0.15'] });
+  const headX = useTransform(p, [0, 1], [500, 0]);
+  const avatarX = useTransform(p, [0, 1], ['40vw', '0vw']);
 
   return (
-    <section id="about" className="py-20 bg-dark-bg">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            <span className="text-cyber-green">about(</span>
-            <span className="text-text-primary">me</span>
-            <span className="text-cyber-green">)</span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyber-blue to-cyber-green mx-auto"></div>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Bio Text */}
-          <div className="space-y-6">
-            <div className="font-mono text-cyber-green text-sm">
-              <span className="text-text-secondary">const</span> developer = {'{'}
-            </div>
-            <div className="pl-6 space-y-4 text-text-secondary leading-relaxed">
-              <p>
-                <span className="text-cyber-blue">name:</span> <span className="text-cyber-green">"Yash Dhanawde"</span>,
-              </p>
-              <p>
-                <span className="text-cyber-blue">role:</span> <span className="text-cyber-green">"Unity Game Developer"</span>,
-              </p>
-              <p>
-                <span className="text-cyber-blue">location:</span> <span className="text-cyber-green">"Mumbai, India"</span>,
-              </p>
-              <p>
-                <span className="text-cyber-blue">specialization:</span> [
-                <span className="text-cyber-green">"VR/WebXR", "Web3", "Cross-platform"</span>],
-              </p>
-              <p>
-                <span className="text-cyber-blue">passion:</span> <span className="text-cyber-green">"Performance optimization & immersive mechanics"</span>,
-              </p>
-              <p>
-                <span className="text-cyber-blue">currentFocus:</span> <span className="text-cyber-green">"Unity Certified Programmer (Professional)"</span>
-              </p>
-            </div>
-            <div className="font-mono text-cyber-green text-sm">
-              {'}'}
-            </div>
-
-            <div className="mt-8 p-6 bg-dark-card rounded-lg border border-dark-border">
-              <p className="text-text-primary leading-relaxed">
-                I'm a passionate Unity Game Developer specializing in VR (Quest/WebXR), WebGL, Web3, and 
-                cross-platform game development. With strong experience in Amazon AWS for game deployment 
-                and asset hosting, I contribute actively to GitHub workflows and project pipelines.
-              </p>
-              <p className="text-text-secondary mt-4">
-                My expertise lies in performance optimization, level design, and creating immersive gaming 
-                experiences that push the boundaries of what's possible in virtual environments.
-              </p>
-            </div>
-          </div>
-
-          {/* Highlights Grid */}
-          <div className="grid sm:grid-cols-2 gap-6">
-            {highlights.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={index}
-                  className="p-6 bg-dark-card rounded-lg border border-dark-border hover:border-cyber-blue/50 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-cyber-blue/10"
-                >
-                  <div className="flex items-center mb-3">
-                    <Icon className="text-cyber-blue mr-3" size={24} />
-                    <h3 className="text-text-primary font-semibold">{item.title}</h3>
-                  </div>
-                  <p className="text-text-secondary text-sm">{item.description}</p>
-                </div>
-              );
-            })}
+    <section ref={ref} id="about" className="section min-h-screen grid items-center overflow-hidden">
+      <div className="grid lg:grid-cols-[8fr_4fr] gap-12 items-center">
+        <div className="flex flex-col gap-4">
+          <motion.h2 className="font-bold leading-[1.05] m-0" style={{ x: headX, fontSize: 'clamp(36px,4vw,64px)' }}>
+            hello, i&apos;m yash
+          </motion.h2>
+          {PARAS.map((t, i) => <Para key={i} p={p} i={i} text={t} />)}
+          <div className="flex flex-wrap gap-2 mt-4">
+            {skills.flatMap((s) => s.items).slice(0, 16).map((s) => <span key={s} className="tag">{s}</span>)}
           </div>
         </div>
+        <motion.div className="hidden lg:grid place-items-center" style={{ x: avatarX }}>
+          <Avatar size="min(320px,28vw)" />
+        </motion.div>
       </div>
     </section>
   );

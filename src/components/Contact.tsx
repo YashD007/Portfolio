@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Send, Github, Linkedin, Palette, MapPin, Phone } from 'lucide-react';
+import { Send } from 'lucide-react';
 import { socialLinks } from '../data/portfolio';
 import emailjs from 'emailjs-com';
 import { toast, ToastContainer } from 'react-toastify';
@@ -36,164 +36,32 @@ const handleSubmit = (e: React.FormEvent) => {
         setIsLoading(false);
       });
   };
-  const iconMap: { [key: string]: any } = {
-    github: Github,
-    linkedin: Linkedin,
-    palette: Palette,
-    mail: Mail,
-  };
 
   return (
-    <section id="contact" className="py-20 bg-dark-bg">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            <span className="text-cyber-green">get</span>
-            <span className="text-text-primary">InTouch</span>
-            <span className="text-cyber-blue">()</span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyber-green to-cyber-blue mx-auto"></div>
-          <p className="text-text-secondary mt-4 max-w-2xl mx-auto">
-            Interested in collaborating on a project, have a job opportunity, or just want to say hello? 
-            I'd love to hear from you!
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <div className="bg-dark-card rounded-lg border border-dark-border p-8">
-            <h3 className="text-xl font-bold text-cyber-blue mb-6 flex items-center">
-              <Send size={24} className="mr-2" />
-              Send Message
-            </h3>
-            
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-text-primary mb-2">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  required
-                  className="w-full px-4 py-3 bg-dark-bg border border-dark-border rounded-md text-text-primary placeholder-text-secondary focus:border-cyber-blue focus:outline-none focus:ring-1 focus:ring-cyber-blue transition-colors duration-200"
-                  placeholder="Your name"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-text-primary mb-2">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  required
-                  className="w-full px-4 py-3 bg-dark-bg border border-dark-border rounded-md text-text-primary placeholder-text-secondary focus:border-cyber-blue focus:outline-none focus:ring-1 focus:ring-cyber-blue transition-colors duration-200"
-                  placeholder="your.email@example.com"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-text-primary mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  required
-                  rows={6}
-                  className="w-full px-4 py-3 bg-dark-bg border border-dark-border rounded-md text-text-primary placeholder-text-secondary focus:border-cyber-blue focus:outline-none focus:ring-1 focus:ring-cyber-blue transition-colors duration-200 resize-none"
-                  placeholder="Tell me about your project or just say hello..."
-                />
-              </div>
-
-               <button
-                type="submit"
-                className="w-full bg-gradient-to-r from-cyber-blue to-cyber-green text-dark-bg font-semibold py-3 px-6 rounded-md transition-all duration-300 transform hover:scale-105 disabled:opacity-60"
-                disabled={isLoading}
-              >
-                {isLoading ? 'Sending...' : 'Send Message'}
-              </button>
-            </form>
-          </div>
-
-          {/* Contact Info & Socials */}
-          <div className="space-y-8">
-            {/* Direct Contact */}
-            <div className="bg-dark-card rounded-lg border border-dark-border p-8">
-              <h3 className="text-xl font-bold text-cyber-green mb-6 flex items-center">
-                <Mail size={24} className="mr-2" />
-                Direct Contact
-              </h3>
-              
-              <div className="space-y-4">
-                <div className="flex items-center text-text-secondary">
-                  <Mail size={20} className="mr-3 text-cyber-blue" />
-                  <a 
-                    href="mailto:yashdhanawde2000@gmail.com"
-                    className="hover:text-cyber-blue transition-colors duration-200"
-                  >
-                    yashdhanawde2000@gmail.com
-                  </a>
-                </div>
-                <div className="flex items-center text-text-secondary">
-                  <MapPin size={20} className="mr-3 text-cyber-green" />
-                  Mumbai, India
-                </div>
-              </div>
-            </div>
-
-            {/* Social Links */}
-            <div className="bg-dark-card rounded-lg border border-dark-border p-8">
-              <h3 className="text-xl font-bold text-cyber-blue mb-6">
-                Social & Professional
-              </h3>
-              
-              <div className="grid grid-cols-2 gap-4">
-                {socialLinks.map((social) => {
-                  const Icon = iconMap[social.icon];
-                  return (
-                    <a
-                      key={social.platform}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center p-4 bg-dark-bg border border-dark-border rounded-md hover:border-cyber-blue/50 hover:bg-cyber-blue/5 transition-all duration-300 transform hover:-translate-y-1"
-                    >
-                      <Icon size={24} className="mr-3 text-cyber-blue" />
-                      <div>
-                        <div className="text-text-primary font-semibold text-sm">{social.platform}</div>
-                        <div className="text-text-secondary text-xs">Connect</div>
-                      </div>
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Availability */}
-            <div className="bg-dark-card rounded-lg border border-dark-border p-6">
-              <div className="flex items-center mb-3">
-                <div className="w-3 h-3 bg-cyber-green rounded-full mr-3 animate-pulse"></div>
-                <span className="text-cyber-green font-semibold">Currently Available</span>
-              </div>
-              <p className="text-text-secondary text-sm">
-                Open to new opportunities in game development, VR/AR projects, and Web3 gaming initiatives.
-              </p>
-            </div>
-          </div>
-        </div>
+    <section id="contact" className="section text-center min-h-screen flex flex-col items-center justify-center">
+      <p className="m-0 mb-6" style={{ color: 'var(--muted)' }}>contact</p>
+      <a href="mailto:yashdhanawde2000@gmail.com" className="contact-email reveal">yashdhanawde2000@gmail.com</a>
+      <p className="mt-8 mb-0 max-w-[44ch]" style={{ color: 'var(--muted)' }}>
+        open to game development roles and collaborations in vr, webgl and web3 games. based in mumbai.
+      </p>
+      <div className="flex flex-wrap gap-8 justify-center mt-10">
+        {socialLinks.map((social) => (
+          <a key={social.platform} href={social.url} target="_blank" rel="noopener noreferrer" className="contact-link">
+            {social.platform.toLowerCase()}
+          </a>
+        ))}
       </div>
-      <ToastContainer />
+
+      <form onSubmit={handleSubmit} className="card p-8 flex flex-col gap-5 text-left w-full max-w-xl mt-20 reveal">
+        <h3 className="text-xl font-bold m-0 flex items-center gap-2"><Send size={18} /> or drop a message</h3>
+        <input className="field" type="text" name="name" value={formData.name} onChange={handleInputChange} required placeholder="Your name" aria-label="Name" />
+        <input className="field" type="email" name="email" value={formData.email} onChange={handleInputChange} required placeholder="you@example.com" aria-label="Email" />
+        <textarea className="field resize-none" name="message" rows={5} value={formData.message} onChange={handleInputChange} required placeholder="Tell me about your project or just say hello..." aria-label="Message" />
+        <button type="submit" className="button self-start" disabled={isLoading}>
+          {isLoading ? 'Sending...' : 'Send message'}
+        </button>
+      </form>
+      <ToastContainer theme="dark" />
     </section>
   );
 };

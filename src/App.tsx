@@ -1,31 +1,28 @@
-import React from 'react';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import About from './components/About';
-import Projects from './components/Projects';
 import Experience from './components/Experience';
-import Education from './components/Education';
-import Skills from './components/Skills';
-import Resume from './components/Resume';
+import Games from './components/Games';
+import Monitor from './components/Monitor';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import useReveal from './components/useReveal';
 
 function App() {
+  useReveal();
   return (
-    <div className="min-h-screen bg-dark-bg text-text-primary">
+    <>
       <Navigation />
       <main>
         <Hero />
         <About />
-        <Projects />
         <Experience />
-        <Education />
-        <Skills />
-        <Resume />
+        <Games />
+        <Monitor />
         <Contact />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
 

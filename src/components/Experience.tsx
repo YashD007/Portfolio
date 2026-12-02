@@ -1,73 +1,60 @@
-import React from 'react';
-import { Calendar, MapPin } from 'lucide-react';
-import { experiences } from '../data/portfolio';
+import React, { useLayoutEffect, useRef } from 'react';
+import { motion, useMotionValue, useScroll, useTransform } from 'framer-motion';
+import { experiences, education } from '../data/portfolio';
+
+const PICTURES = ['🖥️', '🎮', '🎬', '🎓'];
 
 const Experience: React.FC = () => {
+  const ref = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const dist = useMotionValue(0);
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+  const x = useTransform([p, dist], ([a, d]: number[]) => -a * d);
+
+  useLayoutEffect(() => {
+    const measure = () => track.current && dist.set(Math.max(0, track.current.scrollWidth - window.innerWidth));
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [dist]);
+
   return (
-    <section id="experience" className="py-20 bg-dark-bg">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            <span className="text-cyber-blue">work</span>
-            <span className="text-text-primary">Experience</span>
-            <span className="text-cyber-green">.history</span>
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyber-blue to-cyber-green mx-auto"></div>
-        </div>
-
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyber-blue via-cyber-green to-cyber-blue transform md:-translate-x-0.5"></div>
-
-          {experiences.map((exp, index) => (
-            <div key={exp.id} className="relative mb-12 last:mb-0">
-              {/* Timeline Dot */}
-              <div className="absolute left-2 md:left-1/2 w-4 h-4 bg-cyber-blue rounded-full border-4 border-dark-bg transform md:-translate-x-2 z-10 shadow-lg shadow-cyber-blue/50"></div>
-
-              {/* Experience Card */}
-              <div className={`ml-12 md:ml-0 md:w-5/12 ${index % 2 === 0 ? 'md:pr-8' : 'md:ml-auto md:pl-8'}`}>
-                <div className="bg-dark-card rounded-lg border border-dark-border p-6 hover:border-cyber-blue/50 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg hover:shadow-cyber-blue/10">
-                  {/* Company & Position */}
-                  <div className="mb-4">
-                    <h3 className="text-xl font-bold text-text-primary mb-1">{exp.position}</h3>
-                    <h4 className="text-cyber-blue font-semibold text-lg">{exp.company}</h4>
-                  </div>
-
-                  {/* Duration */}
-                  <div className="flex items-center text-cyber-green text-sm mb-4 font-mono">
-                    <Calendar size={16} className="mr-2" />
-                    {exp.duration}
-                  </div>
-
-                  {/* Description */}
-                  <ul className="space-y-2 mb-4">
-                    {exp.description.map((desc, i) => (
-                      <li key={i} className="text-text-secondary text-sm leading-relaxed flex items-start">
-                        <span className="text-cyber-green mr-2 mt-1.5 flex-shrink-0">▸</span>
-                        {desc}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Technologies */}
-                  <div>
-                    <h5 className="text-sm font-semibold text-cyber-blue mb-2">Technologies:</h5>
-                    <div className="flex flex-wrap gap-2">
-                      {exp.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-1 bg-cyber-blue/10 text-cyber-blue text-xs rounded font-mono border border-cyber-blue/20"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+    <section ref={ref} id="experience" className="relative" style={{ height: `${(experiences.length + 2) * 100}vh` }}>
+      <div className="sticky top-0 h-screen overflow-hidden flex items-center">
+        <motion.div ref={track} className="exp-track" style={{ x }}>
+          <div className="flex-none flex items-center pl-[6vw] pr-12">
+            <h2 className="story-heading">Experience</h2>
+          </div>
+          {experiences.map((e, i) => (
+            <React.Fragment key={e.id}>
+              <article className="card job">
+                <p className="job-when">{e.duration}</p>
+                <div className="job-body">
+                  <h3 className="job-company">{e.company}</h3>
+                  <p className="job-role">{e.position}</p>
+                  <ul className="job-points">{e.description.map((d) => <li key={d}>{d}</li>)}</ul>
                 </div>
+                <p className="job-tools">{e.technologies.join(', ')}</p>
+              </article>
+              <div className="job-picture">
+                <span className="job-emoji float" style={{ animationDelay: `${i * -1.1}s` }}>{PICTURES[i % PICTURES.length]}</span>
+                <span className="job-shadow" />
               </div>
-            </div>
+            </React.Fragment>
           ))}
-        </div>
+          <article className="card job">
+            <p className="job-when">Education</p>
+            <ul className="job-points list-none pl-0">
+              {education.map((ed) => (
+                <li key={ed.id}>
+                  <b>{ed.degree}</b><br />
+                  <span style={{ color: 'var(--muted)' }}>{ed.institution} · {ed.duration}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+          <div className="w-[8vw] flex-none" />
+        </motion.div>
       </div>
     </section>
   );

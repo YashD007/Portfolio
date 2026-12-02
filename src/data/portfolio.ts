@@ -1,4 +1,59 @@
-import { Project, Experience, Education, Skill, SocialLink } from '../types';
+import { Project, Experience, Education, Skill, SocialLink, Game } from '../types';
+
+// TODO(Yash): replace placeholder copy for DH1 / DH2 / DRC with real details, images (put in /public) and links.
+export const games: Game[] = [
+  {
+    id: 'drc',
+    code: 'DRC',
+    title: 'Deod Racing Cartel',
+    tagline: 'Off-road racing',
+    status: 'Latest',
+    platforms: ['WebGL', 'Android', 'PC'],
+    description: 'Gritty night-time off-road racing through mud, junkyards and shipping yards in beat-up muscle cars.',
+    role: ['Gameplay programming in Unity / C#', 'Cross-platform builds and AWS deployment'],
+    technologies: ['Unity', 'C#', 'AWS', 'WebGL'],
+    accent: '#f0a35e',
+    image: '/games/drc.png',
+  },
+  {
+    id: 'dh2',
+    code: 'DH2',
+    title: 'DH2',
+    tagline: 'Sequel',
+    status: 'Shipped',
+    platforms: ['WebGL', 'Android'],
+    description: 'The follow-up to DH1. Add a one-line pitch for DH2 here.',
+    role: ['Core mechanics and level design', 'Performance optimization for WebGL'],
+    technologies: ['Unity', 'C#', 'Web3'],
+    accent: '#d03a7c',
+    image: '/games/dh2.jpg',
+  },
+  {
+    id: 'dh1',
+    code: 'DH1',
+    title: 'DH1',
+    tagline: 'Original',
+    status: 'Shipped',
+    platforms: ['WebGL', 'Android'],
+    description: 'The first game in the series. Add a one-line pitch for DH1 here.',
+    role: ['Gameplay systems and UI', 'Build pipeline and GitHub workflow'],
+    technologies: ['Unity', 'C#', 'GitHub'],
+    accent: '#5b74e8',
+  },
+  {
+    id: 'nexus',
+    code: 'NEXUS',
+    title: 'Decentrawood Nexus',
+    tagline: 'Sci-fi shooter',
+    status: 'Shipped',
+    platforms: ['WebGL', 'PC'],
+    description: 'A neon-lit shooter set in the Decentrawood universe. Add a one-line pitch for Nexus here.',
+    role: ['Gameplay and weapon systems', 'Web3 integration and deployment'],
+    technologies: ['Unity', 'C#', 'Web3'],
+    accent: '#3fb8c9',
+    image: '/games/nexus.png',
+  },
+];
 
 export const projects: Project[] = [
   // {

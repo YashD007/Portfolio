@@ -1,94 +1,59 @@
-import React from 'react';
-import { Download, Github, Mail, ArrowDown } from 'lucide-react';
-import TypingAnimation from './TypingAnimation';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import Avatar from './Avatar';
+
+const ICONS = ['🎮', '🕹️', '👾', '🗡️', '🛡️', '🏰', '💎', '🚀', '🧩', '🎲', '🪙', '🥽', '⭐', '🌐'];
 
 const Hero: React.FC = () => {
-  const techWords = ['Unity', 'WebGL', 'VR', 'Web3', 'C#', 'AWS'];
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] });
 
-  const scrollToAbout = () => {
-    const aboutSection = document.getElementById('about');
-    if (aboutSection) {
-      aboutSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const leftX = useTransform(p, [0, 0.35], ['0vw', '-30vw']);
+  const rightX = useTransform(p, [0, 0.35], ['0vw', '30vw']);
+  const nameOpacity = useTransform(p, [0.3, 0.45], [1, 0]);
+  const orbitScale = useTransform(p, [0.02, 0.3], [0, 1]);
+  const orbitRot = useTransform(p, [0, 1], [0, 160]);
+  const counterRot = useTransform(orbitRot, (v) => -v);
+  const avatarY = useTransform(p, [0.4, 0.6], ['0vh', '-8vh']);
+  const titleOpacity = useTransform(p, [0.45, 0.55, 0.7, 0.78], [0, 1, 1, 0]);
+  const roleOpacity = useTransform(p, [0.78, 0.88], [0, 1]);
+  const roleY = useTransform(p, [0.78, 0.88], [30, 0]);
+  const hintOpacity = useTransform(p, [0, 0.08], [1, 0]);
 
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Background Grid Pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(0,212,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,212,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px]"></div>
-      
-      {/* Floating Elements */}
-      <div className="absolute top-20 left-10 text-cyber-green/30 animate-float">
-        <div className="font-mono text-sm">&lt;/Unity&gt;</div>
-      </div>
-      <div className="absolute top-40 right-20 text-cyber-blue/30 animate-float" style={{ animationDelay: '2s' }}>
-        <div className="font-mono text-sm">function(VR)</div>
-      </div>
-      <div className="absolute bottom-40 left-20 text-cyber-green/30 animate-float" style={{ animationDelay: '4s' }}>
-        <div className="font-mono text-sm">class GameDev</div>
-      </div>
+    <section ref={ref} id="hero" style={{ height: '400vh' }} className="relative">
+      <div className="sticky top-0 h-screen overflow-hidden grid place-items-center">
+        <motion.div className="orbit" style={{ scale: orbitScale, rotate: orbitRot, y: avatarY }}>
+          {ICONS.map((icon, i) => {
+            const a = (i / ICONS.length) * Math.PI * 2;
+            return (
+              <motion.span
+                key={i}
+                className="orbit-item"
+                style={{ left: `${50 + 46 * Math.cos(a)}%`, top: `${50 + 46 * Math.sin(a)}%`, rotate: counterRot }}
+              >
+                <span className="float" style={{ animationDelay: `${i * -0.6}s` }}>{icon}</span>
+              </motion.span>
+            );
+          })}
+        </motion.div>
 
-      <div className="text-center z-10 max-w-4xl mx-auto px-4">
-        {/* Greeting */}
-        <div className="text-cyber-green font-mono text-lg mb-4 animate-fade-in">
-          <span className="text-text-secondary">const</span> greeting = <span className="text-cyber-green">"Hi, I'm"</span>
+        <div className="flex items-center gap-[2vw] relative">
+          <motion.h1 className="hero-name" style={{ x: leftX, opacity: nameOpacity }}>Yash</motion.h1>
+          <motion.div style={{ y: avatarY }}><Avatar /></motion.div>
+          <motion.h1 className="hero-name" style={{ x: rightX, opacity: nameOpacity }}>Dhanawde</motion.h1>
         </div>
 
-        {/* Name */}
-        <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-slide-up">
-          <span className="text-text-primary">Yash</span>{' '}
-          <span className="text-cyber-blue animate-glow">Dhanawde</span>
-        </h1>
-
-        {/* Subtitle */}
-        <h2 className="text-xl md:text-2xl text-text-secondary mb-6 animate-slide-up" style={{ animationDelay: '0.2s' }}>
-          I build immersive worlds with code
-        </h2>
-
-        {/* Bio Tags */}
-        <div className="text-lg md:text-xl mb-8 font-mono animate-slide-up" style={{ animationDelay: '0.4s' }}>
-          <div className="text-cyber-green mb-2">Unity Game Developer | Web3 & VR Specialist | C# Programmer</div>
-          <div className="text-text-secondary">
-            Specializing in:{' '}
-            <TypingAnimation words={techWords} className="text-cyber-blue font-semibold" />
-          </div>
+        <div className="absolute bottom-[12vh] left-0 right-0 text-center grid place-items-center">
+          <motion.h2 className="hero-sub" style={{ opacity: titleOpacity }}>Yash Dhanawde</motion.h2>
+          <motion.h2 className="hero-sub" style={{ opacity: roleOpacity, y: roleY }}>
+            Unity game developer<br /><span style={{ color: 'var(--muted)' }}>Building worlds</span>
+          </motion.h2>
         </div>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12 animate-slide-up" style={{ animationDelay: '0.6s' }}>
-          <a
-            href="/Yash_Dhanawde.pdf"
-            download
-            className="inline-flex items-center px-6 py-3 bg-cyber-blue text-dark-bg font-semibold rounded-md hover:bg-cyan-400 transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-cyber-blue/25"
-          >
-            <Download size={20} className="mr-2" />
-            View Resume
-          </a>
-          <a
-            href="https://github.com/YashD007"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center px-6 py-3 border border-cyber-blue text-cyber-blue font-semibold rounded-md hover:bg-cyber-blue hover:text-dark-bg transition-all duration-300 transform hover:scale-105"
-          >
-            <Github size={20} className="mr-2" />
-            View GitHub
-          </a>
-          <button
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="inline-flex items-center px-6 py-3 border border-cyber-green text-cyber-green font-semibold rounded-md hover:bg-cyber-green hover:text-dark-bg transition-all duration-300 transform hover:scale-105"
-          >
-            <Mail size={20} className="mr-2" />
-            Contact Me
-          </button>
-        </div>
-
-        {/* Scroll Indicator */}
-        <button
-          onClick={scrollToAbout}
-          className="animate-bounce text-text-secondary hover:text-cyber-blue transition-colors duration-300"
-        >
-          <ArrowDown size={24} />
-        </button>
+        <motion.p className="absolute bottom-[3vh] text-[13px]" style={{ color: 'var(--muted)', opacity: hintOpacity }}>
+          scroll to start ↓
+        </motion.p>
       </div>
     </section>
   );
