@@ -202,3 +202,19 @@ main,header,footer{position:relative;z-index:1}
 .gm-game-bar button{display:grid;place-items:center;width:2.6cqw;height:2.6cqw;min-width:22px;min-height:22px;border-radius:50%;border:0;background:#ffffff1a;color:#fff;cursor:pointer;transition:background .3s}
 .gm-game-bar button:hover{background:var(--accent)}
 .gm-game-bar svg{width:55%;height:55%}
+
+/* =================== crispness fixes ===================
+   will-change:transform makes the browser rasterize a layer once and then
+   stretch the bitmap, so the monitor (scaled up to 3.2x) and 3D-tilted cards
+   rendered soft. Let them re-rasterize at the real size instead. */
+html{text-rendering:optimizeLegibility;-moz-osx-font-smoothing:grayscale}
+.monitor{will-change:auto}
+.gm-backdrop{filter:saturate(1.1)}
+.bg-noise{opacity:.018}
+/* cards: flat (pixel-sharp) at rest, 3D tilt only while hovered */
+.work,.work.reveal.in{transform:none}
+.work.reveal{transform:translateY(32px)}
+.work.reveal.in:hover{transform:perspective(1200px) translate(calc(var(--pull-x,0) * 6px),calc(var(--pull-y,0) * 6px)) rotateY(calc(var(--pull-x,0) * 2.5deg)) rotateX(calc(var(--pull-y,0) * -2.5deg))}
+/* reveal: no lingering blur filter layer */
+.reveal{filter:none;transition:opacity 1.1s var(--ease-out),transform 1.1s var(--ease-out)}
+img{image-rendering:auto}
